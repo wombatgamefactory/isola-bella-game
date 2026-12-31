@@ -155,7 +155,7 @@ function humanPrompt(v) {
     } else {
       const must = played >= 4;
       const whose = w.you ? 'Your turn' : `${w.Who}’s turn`;
-      p.heading = second ? `${w.Who}: play ${w.you ? 'your' : 'a'} second card` : must ? `${w.Who} ${w.you ? 'have' : 'has'} played 4 cards: Rest` : rest ? `${whose}: play a card, or Rest` : `${whose}: play a card`;
+      p.heading = second ? (w.you ? 'Play your second card' : `${w.Who}: play a second card`) : must ? `${w.Who} ${w.you ? 'have' : 'has'} played 4 cards: Rest` : rest ? `${whose}: play a card, or Rest` : `${whose}: play a card`;
       if (armed) p.heading = w.you ? 'Rest?' : `${w.Who}: Rest?`;
       if (!option) {
         p.lines = [must ? 'Take your cards back. Your columns pay and your guest walks.' : `Choose a card below. Cards since ${w.you ? 'your' : `${w.Who}’s`} last Rest: ${played}, and 4 at most.`,
@@ -183,13 +183,16 @@ function humanPrompt(v) {
     p.crumb = 'Audience';
     const gained = ctl.history.slice(-6).reverse().map((h) => /gains (\d+) Influence \(the Audience\)/.exec(h.text)?.[1]).find(Boolean);
     p.heading = `The Count sees ${w.them}${gained ? `: +${gained} Influence` : ''}`;
-    if (!option) p.lines = ['You may do each once, in either order.'];
     const gift = step.choices.find((c) => c.type === 'gift');
+    const buy = step.choices.some((c) => c.type === 'plant');
+    const may = [buy && 'buy a rare plant from the Nursery', gift && 'give 3 goods for 1 favour'].filter(Boolean);
+    if (!option) p.lines = [may.length ? `${w.you ? 'You' : w.Who} may ${may.join(', and ')}.` : ''];
     p.buttons.push({ key: 'b:gift', html: `Give 3 goods ${M.favour({ label: 'for 1 favour' })}`, off: !gift });
     p.buttons.push({ key: 'b:done', label: 'Done', main: !armed });
   }
   if (step.name === 'more') {
-    p.heading = ctl.state.turn.rest || ctl.state.turn.second ? `${w.Who}: anything else?` : `${w.Who}: play a second card, or end ${w.you ? 'your' : 'the'} turn`;
+    const ask = ctl.state.turn.rest || ctl.state.turn.second ? 'anything else?' : `play a second card, or end ${w.you ? 'your' : 'the'} turn`;
+    p.heading = w.you ? ask[0].toUpperCase() + ask.slice(1) : `${w.Who}: ${ask}`;
     const second = step.choices.find((c) => c.type === 'second');
     const no = step.blocked.find((c) => c.type === 'second');
     if (!option) p.lines = [second ? `A second card costs ${M.influence(second.influence)}. ${w.you ? 'You have' : `${w.Who} has`} ${player.influence}.` : no ? esc(no.reason.text) : ''];

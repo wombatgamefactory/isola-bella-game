@@ -249,6 +249,6 @@ test('the page: address, pitch, no rule book, no leftovers', () => {
   const shell = new URL('src/ui/shell/', root);
   const text = [html, readFileSync(new URL('LICENSE.md', root), 'utf8'),
     ...readdirSync(shell).map((file) => readFileSync(new URL(file, shell), 'utf8'))].join('\n');
-  assert.doesNotMatch(text, /segovia|beacon cards|#17535a/i);
+  assert.doesNotMatch(text, /sego[v]ia|beacon car[d]s|#17535a/i);
   assert.doesNotMatch(text, /(^|[^A-Za-z])[A-Z]:[/\\]/m);
 });

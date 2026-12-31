@@ -126,9 +126,10 @@ const pressable = (page) => page.evaluate(() => {
   add('.tb-a-stab button.tb-lit', 'tab');
   add('.tb-tabs button.tb-dotted:not(.tb-on)', 'tab');
   add('.tb-a-nav button.tb-dotted', 'tab');
-  add('.tb-sheet-since [data-do="close"]', 'close');
+  add('.tb-sheet [data-do="close"]', 'close');
   add('.tb-garden .ibg-side.ibg-marked', 'model-tab');
-  if (!root.querySelector('.tb-garden').hidden) {
+  // a model under an open panel can't be pressed
+  if (!root.querySelector('.tb-garden').hidden && !root.querySelector('.tb-sheet')) {
     const frame = root.querySelector('.tb-garden .ibg');
     if (frame) {
       const base = frame.getBoundingClientRect();

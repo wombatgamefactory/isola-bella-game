@@ -14,8 +14,10 @@ const row = (html, ...words) => el('div', { class: 'sh-how-row' }, marks(html), 
 /** The nine boxes. Numbers that the rules data holds are taken from it. */
 export function howToBoxes(config) {
   const { secondCardCost, helpMaxPerSide } = config.setup;
+  // Favour is the least a statue scores, unless a playtest rule says otherwise.
+  const floor = { floor: ' It never scores less than your favour.', floor6: ' It never scores less than your favour, counted up to 6.' }[config.variants.fete] ?? '';
   return [
-    box('The race', p('Lay a plinth, then raise a statue on it. At each of four fêtes, every statue scores ', b('the view'), ': the numbers still uncovered on its side. Every new plinth covers one.')),
+    box('The race', p('Lay a plinth, then raise a statue on it. At each of four fêtes, every statue scores ', b('the view'), `: the numbers still uncovered on its side. Every new plinth covers one.${floor}`)),
     box('Your turn', p(`Play one card to one side of the garden, or Rest. A side is then shut to you until you Rest. For ${secondCardCost} Influence you can play a second card.`)),
     box('The price',
       row(M.plate('grain'), '1 of the good the side ', b('charges')),
