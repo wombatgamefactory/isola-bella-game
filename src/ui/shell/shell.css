@@ -1,0 +1,180 @@
+/* Everything round the game table. Colours, type, panels and buttons come from
+   shared.css; only its tokens are used here. The table and the garden add
+   shared.css again after this file, so a rule that changes a shared class names
+   both classes. */
+html, body { margin: 0; padding: 0; }
+.sh-root { min-height: 100vh; min-height: 100dvh; }
+.sh-root *, .sh-dialog, .sh-dialog * { box-sizing: border-box; }
+.sh-root [hidden], .sh-dialog [hidden] { display: none !important; }
+.sh-opening { text-align: center; padding-top: 40vh; margin: 0; font-weight: 700; }
+.sh-link { border: 0; background: none; padding: 4px 0; min-height: 32px; color: var(--teal); font: 700 14px var(--text); text-decoration: underline; cursor: pointer; }
+.sh-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; align-items: center; }
+.sh-links a { color: var(--teal); font-weight: 700; }
+.sh-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.sh-scroll { overflow-x: auto; }
+
+/* ---------- first screen ---------- */
+.sh-land { display: grid; grid-template-columns: minmax(0, 1fr) 600px; height: 100vh; height: 100dvh; background: var(--paper); }
+.sh-art { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 3px solid var(--edge); }
+.sh-hero { flex: 1; min-height: 0; background: var(--water) center top / cover no-repeat; }
+.sh-pitch { font: 700 22px/1.3 var(--head); margin: 0; }
+.sh-pitch-art { display: none; }
+.sh-form { display: flex; flex-direction: column; gap: 10px; padding: 22px 28px 16px; overflow-y: auto; min-width: 0; min-height: 0; }
+.sh-form > * { flex: none; }
+.sh-intro { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+.sh-people { display: flex; flex-direction: column; gap: 10px; }
+.sh-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sh-seats { display: flex; flex-direction: column; gap: 10px; }
+.sh-seat { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 9px; border: 2px solid var(--edge); border-radius: 9px; background: var(--high); overflow: hidden; }
+.sh-animal { position: relative; width: 54px; height: 56px; padding: 0; margin: 0; border: 0; background: var(--ib-c); cursor: pointer; flex: none; }
+.sh-animal > .ib-img, .sh-animal > .ib-ph { position: absolute; left: 6px; top: 6px; width: 40px; height: 44px; }
+.sh-animal > .ib-mk { position: absolute; right: 2px; bottom: 2px; --ib-shape: 18px; }
+.sh-animal:focus-visible { outline-offset: -4px !important; }
+.sh-seat input, .sh-seat select { align-self: center; height: 40px; border: 1.5px solid var(--edge); border-radius: 6px; background: var(--white); color: var(--ink); font: 400 16px var(--text); padding: 0 8px; }
+.sh-seat input { flex: 1; min-width: 0; }
+.sh-seat select { margin-right: 10px; flex: none; }
+.sh-animals { flex-basis: 100%; display: flex; gap: 8px; padding: 8px; border-top: 1.5px solid var(--rule); }
+.sh-animals .sh-animal { border-radius: 7px; border: 2px solid var(--edge); height: 60px; width: 60px; }
+.sh-animals .sh-animal[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--pick); }
+
+.ib-panel.sh-rules { display: flex; flex-direction: column; overflow: hidden; background: var(--high); }
+.sh-rules-head { display: flex; align-items: center; gap: 10px; padding: 0 10px 0 0; }
+.sh-rules-toggle { flex: 1; min-height: 44px; text-align: left; padding: 0 14px; border: 0; background: none; color: var(--ink); font: 700 16px var(--text); cursor: pointer; }
+.sh-rules-toggle:focus-visible { outline-offset: -4px !important; }
+.sh-rules-summary { font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.sh-rules-summary.sh-some { color: var(--pick); font-weight: 700; }
+.sh-rules-list { overflow-y: auto; border-top: 1.5px solid var(--rule); max-height: 50vh; }
+.sh-rules-open .sh-rules-list { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+.sh-rule { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px 10px; padding: 8px 12px 9px; border-bottom: 1.5px solid var(--rule); }
+.sh-rule > b { flex: 1 1 auto; font-size: 15px; }
+.sh-rule > p { flex-basis: 100%; margin: 0; font-size: 14px; line-height: 1.3; color: var(--ink2); }
+.sh-changed { background: var(--pickbg); }
+.sh-rule.sh-changed > p { color: var(--ink); }
+.sh-rule-lead { font-weight: 400; }
+.sh-changed .sh-rule-lead { font-weight: 700; }
+.ib-seg.sh-rule-values { flex: 0 1 auto; max-width: 100%; margin-left: auto; }
+.ib-seg.sh-rule-values > button { white-space: normal; line-height: 1.15; padding: 4px 10px; }
+.ib-seg.sh-rule-values > button:disabled { background: var(--off-bg); color: var(--off-ink); cursor: default; }
+.sh-rules-more { margin: 0; padding: 7px 12px; background: var(--sage); font-size: 14px; border-top: 1.5px solid var(--rule); }
+/* With the rules open, the seats make room for them. */
+.sh-rules-open .sh-intro, .sh-rules-open .sh-people, .sh-rules-open .sh-carry, .sh-rules-open .sh-foot, .sh-rules-open .sh-warn { display: none; }
+
+.sh-start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; }
+.sh-start > .ib-btn { padding-inline: 8px; }
+.sh-carry { width: 100%; }
+.sh-warn { margin: 0; padding: 6px 10px; border: 2px solid var(--pick); border-radius: 8px; background: var(--pickbg); font-size: 14px; }
+.sh-foot p { margin: 0; font-size: 13px; color: var(--ink2); }
+.sh-foot .sh-link { font-size: 13px; }
+
+@media (max-width: 1199px) {
+  .sh-land { grid-template-columns: minmax(0, 465px) minmax(0, 1fr); }
+  .sh-hero { flex: none; aspect-ratio: 1; max-height: 70vh; background-position: center; }
+  .sh-pitch-art { display: block; padding: 18px; font-size: 20px; overflow: auto; }
+  .sh-pitch-form { display: none; }
+  .sh-form { padding: 14px 20px; }
+}
+@media (max-width: 699px) {
+  .sh-land { display: block; height: auto; min-height: 100dvh; }
+  .sh-art { border-right: 0; border-bottom: 3px solid var(--edge); }
+  .sh-hero { aspect-ratio: auto; height: 150px; background-position: center top; }
+  .sh-start { grid-template-columns: minmax(0, 1fr) auto; }
+  /* With the rules open, the picture makes room for them too. */
+  .sh-land:has(.sh-rules-open) .sh-art { display: none; }
+  .sh-pitch-art { display: none; }
+  .sh-pitch-form { display: block; font-size: 16px; }
+  .sh-form { padding: 10px 12px 16px; overflow: visible; }
+  .sh-animal { width: 46px; }
+  .sh-animal > .ib-img, .sh-animal > .ib-ph { left: 3px; }
+  .sh-seat input, .sh-seat select { font-size: 16px; }
+  .sh-seat select { margin-right: 8px; max-width: 176px; }
+  .sh-rules-list, .sh-rules-open .sh-rules-list { max-height: calc(100dvh - 260px); }
+}
+
+/* ---------- dialogs ---------- */
+.ib-panel.sh-dialog { padding: 0; width: min(560px, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: hidden; color: var(--ink); }
+.sh-dialog[open] { display: flex; flex-direction: column; }
+.sh-dialog::backdrop { background: color-mix(in srgb, var(--wash) 72%, transparent); }
+.sh-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--sage); border-bottom: 2px solid var(--edge); border-radius: 6px 6px 0 0; flex: none; }
+.sh-dialog-head h2 { margin: 0; font-size: 20px; }
+.sh-dialog-body { padding: 12px 14px 14px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.sh-dialog-body > * { margin: 0; }
+
+.ib-panel.sh-howto { width: min(1260px, calc(100vw - 16px)); }
+.sh-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sh-how-box { border: 1.5px solid var(--edge); border-radius: 8px; background: var(--high); padding: 9px 12px; }
+.sh-how-box h3 { font-size: 16px; margin: 0 0 5px; }
+.sh-how-box p { margin: 0; font-size: 15px; line-height: 1.35; }
+.sh-how-row { display: flex; gap: 14px; align-items: center; margin-top: 6px; }
+.sh-how-row > :first-child { flex: none; }
+.sh-how-changed { padding: 8px 12px; border: 2px solid var(--pick); border-radius: 8px; background: var(--pickbg); font-size: 14px; }
+.sh-how-changed ul, .sh-rules-used ul { margin: 4px 0 0; padding-left: 18px; }
+@media (max-width: 1023px) { .sh-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .sh-how { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ib-panel.sh-howto { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+}
+
+.sh-menu .ib-seg.sh-speeds { display: flex; margin: 6px 0 4px; }
+.ib-seg.sh-speeds > button { flex: 1; min-height: 40px; }
+.sh-menu p { margin: 0; }
+.sh-check { display: flex; gap: 10px; align-items: center; min-height: 36px; font-weight: 700; cursor: pointer; }
+.sh-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--teal); }
+.sh-menu-buttons { display: flex; flex-direction: column; gap: 8px; }
+.sh-history ol { margin: 0; padding: 0 0 0 34px; overflow: auto; font-size: 14px; }
+.sh-history li { padding: 3px 0; border-top: 1px solid var(--rule); }
+.sh-report p { margin: 0 0 8px; }
+.sh-report label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; margin-bottom: 10px; }
+.sh-report textarea { font: 400 16px var(--text); color: var(--ink); background: var(--white); border: 1.5px solid var(--edge); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+
+/* ---------- stand-ins ---------- */
+.ib-panel.sh-standin { margin: 12px auto; max-width: 900px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sh-standin > * { margin: 0; }
+.sh-standin-log { font-size: 14px; max-height: 40vh; overflow: auto; }
+.sh-insight-layer, .sh-standin-insight { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.sh-standin-insight:empty { display: none; }
+.sh-insight-layer > *, .sh-standin-insight > * { pointer-events: auto; }
+.ib-panel.sh-insight { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); width: min(900px, calc(100vw - 24px)); max-height: calc(100% - 50px); overflow: auto; box-shadow: 0 8px 30px color-mix(in srgb, var(--edge) 40%, transparent); }
+.sh-insight > p, .sh-insight > .sh-scroll { margin: 10px 14px; }
+
+/* ---------- end screen ---------- */
+.sh-end { display: grid; grid-template-columns: minmax(0, 1fr) 640px; height: 100vh; height: 100dvh; }
+.sh-model { position: relative; min-width: 0; min-height: 0; border-right: 3px solid var(--edge); overflow: hidden; }
+.sh-model > .ibg { border: 0; border-radius: 0; }
+.sh-nomodel { padding: 40px 20px; text-align: center; }
+.ib-panel.sh-result { border: 0; border-radius: 0; padding: 20px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; align-items: stretch; min-width: 0; }
+.sh-result > * { flex: none; margin: 0; }
+.sh-result h1 { font-size: 27px; }
+.sh-box { border: 1.5px solid var(--edge); border-radius: 8px; background: var(--high); padding: 8px 12px; }
+.sh-points { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sh-points th, .sh-points td { text-align: left; padding: 3px 5px; vertical-align: middle; }
+.sh-points thead th { border-bottom: 1.5px solid var(--rule); vertical-align: bottom; }
+.sh-points tbody th { font-weight: 400; }
+.sh-points tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.sh-points .sh-total > * { font-weight: 700; font-size: 16px; border-top: 2px solid var(--edge); }
+.sh-who { display: inline-flex; gap: 5px; align-items: center; }
+.sh-who .ib-mk { --ib-shape: 15px; }
+.sh-bar { display: inline-block; height: 11px; margin-right: 5px; border-radius: 0 4px 4px 0; background: var(--chart); vertical-align: -1px; }
+.sh-plants h3 { font-size: 16px; margin: 0 0 4px; }
+.sh-sets { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.sh-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1px; }
+.sh-set > .ib-img, .sh-set > .ib-ph { width: 26px; height: 28px; }
+.sh-set > b { margin-left: 6px; font-size: 14px; }
+.sh-rules-used { font-size: 14px; }
+.sh-rules-used p { margin: 0; }
+.sh-result > .sh-link { align-self: flex-start; }
+
+@media (max-width: 1199px) {
+  .sh-end { grid-template-columns: minmax(0, 444px) minmax(0, 1fr); }
+  .ib-panel.sh-result { padding: 14px 16px; }
+  .sh-result h1 { font-size: 23px; }
+  .sh-points { font-size: 13px; }
+  .sh-bar { display: none; }
+}
+@media (max-width: 699px) {
+  .sh-end { display: block; height: auto; }
+  .sh-model { height: 240px; border-right: 0; border-bottom: 3px solid var(--edge); }
+  .ib-panel.sh-result { padding: 10px; overflow: visible; }
+  .sh-result h1 { font-size: 20px; }
+  .sh-box { padding: 6px 8px; }
+  .sh-points th, .sh-points td { padding: 3px; }
+}

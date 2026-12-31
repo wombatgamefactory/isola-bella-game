@@ -1,0 +1,22 @@
+/* The plain screen: enough to play every rule, with no visual design. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: #222; background: #f3f1ea; }
+button, select, input { font: inherit; padding: 6px 10px; }
+button { cursor: pointer; border: 1px solid #777; background: #fff; border-radius: 4px; text-align: left; }
+button:hover:not([aria-disabled="true"]):not(:disabled) { background: #eef5ff; }
+button[aria-disabled="true"] { color: #666; background: #e9e7e0; }
+.setup { max-width: 760px; margin: 30px auto; padding: 20px; display: grid; gap: 10px; }
+.setup label { display: block; margin: 4px 0; }
+.game { padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.game p { margin: 0; }
+.prompt { font-size: 19px; font-weight: 700; }
+.refusal { color: #a00000; min-height: 1.4em; }
+.note { color: #444; min-height: 2.8em; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.choices small, .setup small { color: #555; }
+.choices small { display: block; max-width: 300px; }
+table { border-collapse: collapse; background: #fff; font-size: 13px; }
+th, td { border: 1px solid #aaa; padding: 3px 6px; text-align: left; vertical-align: top; }
+section { margin-bottom: 10px; }
+h3 { margin: 6px 0 2px; }
+.log { max-height: 190px; overflow: auto; border: 1px solid #bbb; background: #fff; padding: 6px; }

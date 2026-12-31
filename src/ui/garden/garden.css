@@ -1,0 +1,136 @@
+/* The turnable garden. Colours are the tokens of ../shared/shared.css, which the
+   page must load. Every class starts with ibg- (marks inside keep their ib- ones). */
+
+.ibg { position: relative; width: 100%; height: 100%; min-height: 210px; overflow: hidden; box-sizing: border-box; border: 2.5px solid var(--edge); border-radius: 10px; color: var(--ink); font: 14px/1.2 var(--text); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(var(--cream) 0, var(--wash) 20%, var(--water) 36%, color-mix(in srgb, var(--water) 82%, var(--dark)) 100%); }
+.ibg.ibg-loading { visibility: hidden; }
+.ibg *, .ibg *::before, .ibg *::after { box-sizing: border-box; }
+.ibg.ibg-dragging { cursor: grabbing !important; }
+.ibg:focus-visible { outline: 3px solid var(--teal); outline-offset: -5px; }
+
+.ibg-hills { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: var(--ibg-art-scene) center 62% / cover; opacity: .85; pointer-events: none; -webkit-mask: linear-gradient(black 55%, transparent); mask: linear-gradient(black 55%, transparent); }
+
+.ibg-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ibg-stage.ibg-fading { transition: opacity .15s linear; }
+
+/* every plane of the model; its matrix3d and z-index come from scene.js */
+.ibg-q { position: absolute; left: 0; top: 0; transform-origin: 0 0; -webkit-transform-origin: 0 0; }
+.ibg-stand { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ibg-shade { position: absolute; inset: 0; background: var(--edge); opacity: 0; pointer-events: none; border-radius: inherit; }
+
+/* ---- stone ---- */
+.ibg-wall.ibg-slab { background: var(--ibg-art-wall) center / 150px, var(--wall-base); background-blend-mode: soft-light; border-top: 3px solid var(--wall-lip); }
+.ibg-top.ibg-slab { background: var(--stone); border: 3px solid var(--wall-lip); }
+.ibg-water-shadow { background: radial-gradient(closest-side, color-mix(in srgb, var(--edge) 45%, transparent) 62%, color-mix(in srgb, var(--edge) 18%, transparent) 80%, transparent); }
+
+.ibg-wall.ibg-terrace, .ibg-wall.ibg-belvedere {
+  background:
+    linear-gradient(var(--wall-lip) 0 7px, color-mix(in srgb, var(--edge) 34%, transparent) 7px, transparent 15px, transparent calc(100% - 13px), color-mix(in srgb, var(--edge) 30%, transparent)),
+    var(--ibg-art-wall) center / 150px 75px,
+    var(--wall-base);
+  background-blend-mode: normal, soft-light, normal;
+}
+.ibg-top.ibg-terrace { background: var(--ibg-art-paving) center / 140px, var(--paving); border: 6px solid var(--wall-lip); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--edge) 35%, transparent), 0 0 0 1.5px color-mix(in srgb, var(--edge) 55%, transparent); }
+.ibg-top.ibg-belvedere { background: var(--ibg-art-belvedere) center / cover, var(--hedge); border: 5px solid var(--wall-lip); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--edge) 55%, transparent); }
+.ibg-foot { box-shadow: 0 0 16px 9px color-mix(in srgb, var(--edge) 27%, transparent); }
+.ibg-bed > .ib-img, .ibg-bed > .ib-ph { width: 100%; height: 100%; }
+.ibg-decor > .ib-img, .ibg-decor > .ib-ph { width: 100%; height: 100%; object-position: bottom; }
+
+/* ---- the promenade ---- */
+.ibg-prom.ibg-from-left { padding-left: 122px; }
+.ibg-prom.ibg-from-right { padding-right: 122px; }
+.ibg-prom { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-bottom: 9px; background: var(--ib-tint); color: var(--ink); font: 700 23px/1.45 var(--head); letter-spacing: 1px; white-space: nowrap; clip-path: polygon(0 100%, 10.3% 0, 89.7% 0, 100% 100%); }
+.ibg-pview { font: 700 25px/1 var(--text); min-width: 42px; text-align: center; padding: 3px 6px; border: 2.5px solid var(--edge); border-radius: 8px; background: var(--high); letter-spacing: 0; }
+.ibg-chev { color: var(--ink2); }
+.ibg-gate { justify-content: flex-start; }
+.ibg-gate::before, .ibg-gate::after { content: ''; position: absolute; bottom: 0; width: 11px; height: 50px; background: var(--wall-lip); border: 1.5px solid var(--edge); }
+.ibg-gate::before { left: 0; }
+.ibg-gate::after { right: 0; }
+.ibg-gate span { align-self: stretch; text-align: center; font: 700 14px/18px var(--head); background: var(--wall-lip); border: 1.5px solid var(--edge); border-radius: 9px 9px 2px 2px; }
+.ibg-walk { border: 6px solid var(--pick); border-radius: 12px; box-shadow: 0 0 0 4px var(--white); }
+.ibg-walk.ibg-chosen { background: color-mix(in srgb, var(--pick) 30%, transparent); }
+
+/* ---- spaces ---- */
+.ibg-slot { display: grid; place-items: center; border-radius: 6px; }
+.ibg-slot-plinth { border: 3px solid var(--edge); background: var(--high); box-shadow: 0 3px 0 var(--stage-edge); font: 700 29px/1 var(--text); }
+.ibg-slot-plinth b { font-weight: 700; }
+.ibg-slot-feature { border: 2.5px dashed var(--edge); background: color-mix(in srgb, var(--feature-empty) 88%, transparent); }
+.ibg-slot-feature > .ib-img, .ibg-slot-feature > .ib-ph { width: 24px; height: 28px; opacity: .3; filter: grayscale(1); }
+.ibg-slot.ibg-full { border: 0; box-shadow: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--edge) 55%, transparent) 55%, transparent); }
+.ibg-slot.ibg-legal { border: 4px solid var(--pick); background: var(--pickbg); box-shadow: 0 0 0 3px var(--white), 0 0 0 7px var(--pick); }
+.ibg-slot.ibg-chosen { border: 4px solid var(--white); background: var(--pick); color: var(--white); box-shadow: 0 0 0 5px var(--pick); }
+.ibg-slot.ibg-recent { border: 0; box-shadow: 0 0 0 5px var(--pick); background: var(--pickbg); }
+
+/* ---- plinths and statues ---- */
+.ibg-block { background: var(--ib-c); border: 2px solid var(--edge); display: grid; place-items: center; }
+.ibg-wall.ibg-block { box-shadow: inset 0 4px 0 color-mix(in srgb, var(--white) 35%, transparent); }
+.ibg-top.ibg-block { background: color-mix(in srgb, var(--ib-c) 45%, var(--cream)); border-radius: 2px; }
+.ibg-block .ibg-emblemface { display: grid; place-items: center; line-height: 0; }
+.ibg-block .ib-mk { --ib-shape: 19px; }
+.ibg-block .ibg-emblemface > .ib-img { width: 27px; height: 19px; }
+.ibg-statue > .ib-img, .ibg-statue > .ib-ph { width: 100%; height: 100%; object-position: bottom; filter: drop-shadow(0 0 .7px var(--edge)) drop-shadow(0 0 1px var(--edge)); }
+.ibg-bare > .ib-img, .ibg-bare > .ib-ph { width: 100%; height: 100%; object-position: bottom; filter: drop-shadow(0 0 .7px var(--edge)); }
+
+/* ---- garden features ---- */
+.ibg-fbase { background: var(--high); border: 2px solid var(--edge); display: grid; place-items: center; }
+.ibg-top.ibg-fbase { background: var(--feature-bg); }
+.ibg-rw { display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--text); white-space: nowrap; }
+.ibg-rw .ib-rew { gap: 1px; }
+.ibg-rw .ib-gd, .ibg-rw .ib-anyg { --ib-s: 14px; border-width: 1px; border-radius: 3px; }
+.ibg-rw .ib-gd-ducat { border: 0; }
+.ibg-rw .ib-inf { --ib-s: 16px; }
+.ibg-rw .ib-pts { --ib-s: 14px; border-width: 1px; box-shadow: inset 0 0 0 2px var(--points-ring); padding: 0; }
+.ibg-feature > .ib-img, .ibg-feature > .ib-ph { width: 100%; height: 100%; object-position: bottom; filter: drop-shadow(0 0 .8px var(--edge)); }
+.ibg-pennant { position: absolute; right: -6px; top: -4px; line-height: 0; --ib-flag: 19px; }
+.ibg-hat { position: absolute; left: -3px; top: -2px; width: 21px; height: 17px; background: var(--count); border: 1.5px solid var(--edge); border-radius: 3px; display: grid; place-items: center; }
+.ibg-hat > .ib-img { width: 17px; height: 13px; }
+
+/* ---- chosen, legal and just changed, on a piece ---- */
+.ibg-block.ibg-legal, .ibg-block.ibg-chosen, .ibg-block.ibg-recent, .ibg-fbase.ibg-legal, .ibg-fbase.ibg-chosen, .ibg-fbase.ibg-recent { border: 3px solid var(--pick); box-shadow: inset 0 0 0 2px var(--white); }
+.ibg-ghost { opacity: .6; }
+.ibg-ghost.ibg-ghost-chosen { opacity: .9; }
+
+/* ---- guests ---- */
+.ibg-guest .ib-gst { --ib-guest: 27px; }
+
+/* ---- over the model ---- */
+.ibg-hits, .ibg-labels { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ibg-hits[hidden], .ibg-labels[hidden], .ibg-compass[hidden] { display: none; }
+.ibg-hit { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; pointer-events: auto; cursor: pointer; }
+.ibg-hit:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; box-shadow: 0 0 0 2px var(--white), inset 0 0 0 2px var(--white); }
+.ibg-label { position: absolute; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; height: 26px; border: 2.5px solid var(--pick); border-radius: 14px; background: var(--high); color: var(--ink); font: 700 17px/1 var(--text); white-space: nowrap; }
+.ibg-label > .ib-img { width: 20px; height: 15px; }
+
+.ibg-sign { z-index: 2; position: absolute; left: 10px; top: 10px; padding: 5px 11px 6px; max-width: calc(100% - 20px); }
+.ibg-sign .ib-head { display: block; font-size: 19px; }
+.ibg-signview { font-size: 14px; }
+.ibg-turn { z-index: 2; position: absolute; top: 45%; width: 52px; height: 52px; margin: 0; padding: 0 0 4px; border: 2.5px solid var(--edge); border-radius: 50%; background: var(--high); color: var(--ink); font: 700 28px/1 var(--text); cursor: pointer; }
+.ibg-turn-left { left: 8px; }
+.ibg-turn-right { right: 8px; }
+.ibg-turn:hover, .ibg-side:hover { filter: brightness(.92); }
+.ibg-turn:focus-visible, .ibg-side:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; box-shadow: 0 0 0 2px var(--white); }
+
+.ibg-compass { z-index: 2; position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+.ibg-side { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 46px; margin: 0; padding: 0 10px 0 6px; border: 2px solid var(--edge); border-radius: 8px; background: var(--high); color: var(--ink); font: 700 14px/1.1 var(--text); text-align: left; cursor: pointer; }
+.ibg-side .ib-gd { --ib-s: 30px; }
+.ibg-side small { display: block; font-weight: 400; font-size: 13px; }
+.ibg-side b { font-size: 20px; }
+.ibg-side.ibg-on { background: var(--teal); color: var(--white); }
+.ibg-side.ibg-marked { border-color: var(--pick); box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--pick); }
+
+/* a narrow box: marks and numbers only */
+.ibg-small .ibg-sidename { display: none; }
+.ibg-small .ibg-side { gap: 5px; padding: 0 8px 0 5px; }
+.ibg-small .ibg-sign { padding: 3px 9px 4px; }
+.ibg-small .ibg-sign .ib-head { font-size: 16px; }
+.ibg-small .ibg-more { display: none; }
+.ibg-small .ibg-turn { top: auto; bottom: 8px; width: 46px; height: 46px; }
+.ibg-small .ibg-turn-left { left: 6px; }
+.ibg-small .ibg-turn-right { right: 6px; }
+
+/* a phone: the table's own tabs name the sides */
+.ibg-compact .ibg-sign { left: 6px; top: 6px; }
+.ibg-compact .ibg-turn { top: 6px; bottom: auto; width: 46px; height: 46px; }
+.ibg-compact .ibg-turn-left { left: auto; right: 58px; }
+.ibg-compact .ibg-turn-right { right: 6px; }
+.ibg-compact .ibg-label { font-size: 15px; height: 23px; padding: 0 6px; }

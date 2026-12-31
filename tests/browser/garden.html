@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isola Bella: the turnable garden</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../src/ui/shared/shared.css">
+<style>
+body { margin: 0; padding: 8px; background: var(--paper); }
+#bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 8px; }
+#box { width: 876px; height: 576px; max-width: 100%; }
+#said { min-height: 20px; margin: 8px 0 0; }
+.bare body, body.bare { padding: 0; }
+body.bare #bar, body.bare #said { display: none; }
+</style>
+</head>
+<body class="ib-root">
+<!-- ?pos=empty|mid|full|gate &w &h &facing &mirror=0 &compact=1 &still=1 &marks=1 &ghost=1 &labels=1 &bare=1 -->
+<form id="bar">
+  <label>Position <select name="pos"><option>empty</option><option>mid</option><option selected>full</option><option>gate</option></select></label>
+  <label>Size <select name="size"><option>876x576</option><option>732x500</option><option>378x390</option><option>378x255</option><option>360x210</option><option>1200x900</option><option>800x900</option><option>390x212</option></select></label>
+  <label><input type="checkbox" name="mirror" checked> Walking order (mirror)</label>
+  <label><input type="checkbox" name="compact"> Phone</label>
+  <label><input type="checkbox" name="still"> Reduced motion</label>
+  <label><input type="checkbox" name="marks"> Marks and ghost</label>
+  <label><input type="checkbox" name="labels"> Fête scores</label>
+</form>
+<div id="box"></div>
+<p id="said" role="status"></p>
+<script type="module">
+import { mountGarden } from '../../src/ui/garden/index.js';
+import { loadArt } from '../../src/ui/shared/marks.js';
+import { createController } from '../../src/game/controller.js';
+import { viewOf } from '../../src/engine/index.js';
+
+await loadArt();
+
+const query = new URLSearchParams(location.search);
+const flag = (name) => query.get(name) === '1';
+const bar = document.querySelector('#bar');
+const box = document.querySelector('#box');
+const said = document.querySelector('#said');
+const COLOURS = ['stag', 'hare', 'fox', 'hound'];
+if (flag('bare')) document.body.classList.add('bare');
+
+const ctl = createController({ seed: 'garden', first: 0, players: COLOURS.map((colour) => ({ type: 'bot', colour })) });
+const config = ctl.config;
+const tileIds = Object.values(config.tiles);
+
+/** A position with nothing, a random game's middle, or every space taken. */
+function position(name) {
+  if (name === 'mid') {
+    const game = createController({ seed: 'garden-mid', first: 0, players: COLOURS.map((colour) => ({ type: 'bot', colour })) });
+    for (let i = 0; i < 420 && game.phase !== 'over'; i += 1) game.playBot();
+    return structuredClone(game.state);
+  }
+  const state = structuredClone(ctl.state);
+  if (name === 'empty' || name === 'gate') {
+    if (name === 'empty') state.players.forEach((p, i) => { p.guest = i; });
+    else state.players.forEach((p) => { p.guest = 0; });
+    return state;
+  }
+  state.plinthOwner = config.plinths.map((s, i) => (i % 9 === 4 && i % 2 === 0 ? -1 : (s.side + s.terrace + s.number) % 4));
+  state.statue = config.plinths.map((s, i) => (state.plinthOwner[i] >= 0 && (s.number + s.side + s.terrace * 2) % 3 !== 0 ? 1 : 0));
+  state.featureTile = config.features.map((s) => {
+    const fitting = tileIds.filter((t) => t.terrace === s.terrace);
+    return fitting[(s.side * 3 + s.number) % fitting.length].id;
+  });
+  state.featureOwner = config.features.map((s) => (s.number === 1 && s.terrace === 0 ? -1 : (s.side + s.number + s.terrace) % 4));
+  state.players.forEach((p, i) => { p.guest = i; });
+  return state;
+}
+
+const SIDE_CODES = ['ORA', 'AVI', 'SCU', 'HAR'];
+/** Some of every kind of mark, on every side. */
+function marks(state) {
+  const list = [];
+  SIDE_CODES.forEach((code, side) => {
+    const free = config.plinths.filter((s) => s.side === side && state.plinthOwner[s.index] === null);
+    const bare = config.plinths.filter((s) => s.side === side && state.plinthOwner[s.index] >= 0 && !state.statue[s.index]);
+    if (free.length) {
+      list.push({ space: free[0].id, kind: 'chosen', ghost: { piece: 'plinth', owner: 0 } });
+      for (const s of free.slice(1, 4)) list.push({ space: s.id, kind: 'legal' });
+    }
+    if (bare.length) list.push({ space: bare[0].id, kind: 'legal', ghost: side === 0 ? { piece: 'statue', owner: state.plinthOwner[bare[0].index] } : undefined });
+    if (bare.length > 1) list.push({ space: bare[1].id, kind: 'recent' });
+    const spare = config.features.find((s) => s.side === side && state.featureTile[s.index] === null);
+    if (spare) list.push({ space: spare.id, kind: 'legal', ghost: { piece: 'feature', owner: 1, tile: tileIds.find((t) => t.terrace === spare.terrace).id } });
+  });
+  return list;
+}
+
+function scores(state) {
+  return config.plinths.filter((s) => state.statue[s.index]).map((s, i) => {
+    const favour = i % 5 === 0;
+    return { space: s.id, kind: 'recent', label: `+${favour ? 10 : viewOf(state, s.side)}`, labelIcon: favour ? 'favour' : undefined };
+  });
+}
+
+window.log = { spaces: [], facing: [] };
+let garden = null;
+let state = null;
+
+function options() {
+  const f = bar.elements;
+  const highlights = [...(f.marks.checked ? marks(state) : []), ...(f.labels.checked ? scores(state) : [])];
+  return { state, config, seats: ctl.seats, highlights, mirror: f.mirror.checked, compact: f.compact.checked, reducedMotion: f.still.checked };
+}
+
+function mount() {
+  const [w, h] = bar.elements.size.value.split('x').map(Number);
+  box.style.width = `${Number(query.get('w')) || w}px`;
+  box.style.height = `${Number(query.get('h')) || h}px`;
+  state = position(bar.elements.pos.value);
+  garden?.destroy();
+  garden = mountGarden(box, {
+    ...options(),
+    facing: query.has('facing') ? Number(query.get('facing')) : undefined,
+    onSpace: (id) => { window.log.spaces.push(id); said.textContent = `Pressed ${id}`; },
+    onFacing: (side) => { window.log.facing.push(side); said.textContent = `Facing ${config.sides[side].name}`; },
+  });
+  Object.assign(window, { garden, state, config, ctl, mountGarden });
+}
+
+if (query.has('pos')) bar.elements.pos.value = query.get('pos');
+if (query.has('w')) bar.elements.size.value = '';
+bar.elements.size.value ||= '876x576';
+bar.elements.mirror.checked = query.get('mirror') !== '0';
+for (const name of ['compact', 'still', 'marks', 'labels']) bar.elements[name].checked = flag(name);
+bar.addEventListener('change', (event) => {
+  if (['pos', 'size'].includes(event.target.name)) { query.delete('w'); query.delete('h'); mount(); } else garden.update(options());
+});
+mount();
+window.ready = true;
+</script>
+</body>
+</html>

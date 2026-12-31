@@ -1,0 +1,19 @@
+{
+  "name": "isola-bella-game",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Isola Bella: a board game in development for 2 to 4 players, playable in the browser",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "test": "node --test --test-concurrency=4 \"tests/*.test.mjs\"",
+    "test:browser": "node tests/browser/plain-game.mjs",
+    "sweep": "node tests/qa/sweep.mjs && node tests/qa/refs.mjs",
+    "data": "node tools/build-data.mjs"
+  },
+  "author": "Wombat Game Factory",
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

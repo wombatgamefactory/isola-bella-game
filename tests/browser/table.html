@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isola Bella table</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    .stand-in { position: absolute; inset: 40px; background: #fff; border: 3px solid #12323A; border-radius: 12px; padding: 20px; font: 16px sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- The game table on its own, for testing. Computer players choose at random.
+
+       ?players=4            2, 3 or 4
+       &humans=1             how many seats are people (0 to players), from seat 0
+       &seed=abc             the same seed gives the same game
+       &rules=rest-3+build-on   a rules code
+       &speed=normal         step, normal, fast or skip
+       &tempo=1              multiplies every wait; 0 runs the steps without waiting
+       &first=0              first player
+       &firstpress=1         play on the first press
+       &still=1              reduced motion
+       &warm=120             play this many random choices before the table is shown
+       &until=turn|rival|rest1|fete4|over|discard-own|discard-rival
+                             then go on to such a position: the start of a person's
+                             turn; one with a Rest that may bring a fête; one in the
+                             last turns; the end; or a person with too many goods, on
+                             their own turn or on a rival's
+       &garden=0             leave out the walk-round view                              -->
+  <div id="app"></div>
+  <script type="module">
+    import { createController, resumeController } from '../../src/game/controller.js';
+    import { createRng, pick, variantsFromCode } from '../../src/engine/index.js';
+    import { mountTable } from '../../src/ui/table/index.js';
+
+    const params = new URLSearchParams(location.search);
+    const count = Number(params.get('players') ?? 4);
+    const humans = Number(params.get('humans') ?? 1);
+    const names = ['Loretta', 'Charles', 'Jean', 'Alan'];
+    const players = Array.from({ length: count }, (_, i) => (i < humans
+      ? { type: 'human', name: names[i] }
+      : { type: 'bot', level: 'easy', name: names[i] }));
+    const controller = createController({
+      seed: params.get('seed') ?? 'table',
+      players,
+      variants: variantsFromCode(params.get('rules')),
+      first: params.has('first') ? Number(params.get('first')) : null,
+    });
+    // To look at a position part of the way through: play on at random first.
+    const rng = createRng(`warm-${params.get('seed') ?? 'table'}`);
+    const move = () => {
+      if (controller.waitingFor === 'bot') { controller.playBot(); return; }
+      const { choices, extras } = controller.step;
+      const up = choices.filter((one) => one.type !== 'play' || one.up);
+      controller.choose(pick(rng, up.length ? up : choices.length ? choices : extras).id);
+    };
+    const reached = {
+      turn: () => controller.step.name === 'turn' && controller.waitingFor === 'human' && !controller.state.turn.second,
+      rest1: () => reached.turn() && controller.sundial().left === 1 && controller.step.choices.some((one) => one.type === 'rest')
+        && controller.state.statue.filter(Boolean).length >= 3,
+      rival: () => controller.waitingFor === 'bot' && controller.step.name === 'turn' && controller.turnSeat !== 0,
+      fete4: () => reached.turn() && controller.phase === 'last',
+      over: () => controller.phase === 'over',
+      'discard-own': () => controller.waitingFor === 'human' && controller.step.name === 'discard' && controller.turnSeat === controller.seat,
+      'discard-rival': () => controller.waitingFor === 'human' && controller.step.name === 'discard' && controller.turnSeat !== controller.seat,
+    };
+    for (let i = 0; i < Number(params.get('warm') ?? 0) && controller.phase !== 'over'; i += 1) move();
+    const until = reached[params.get('until')];
+    for (let i = 0; until && i < 6000 && !until() && controller.phase !== 'over'; i += 1) move();
+    window.ctl = controller;
+    window.finished = 0;
+    window.resume = () => resumeController(controller.save());
+
+    const note = (slot, text) => {
+      const box = document.createElement('div');
+      box.className = 'stand-in';
+      box.innerHTML = `<p>${text}</p><button type="button" class="stand-close">Close</button>`;
+      box.querySelector('button').onclick = () => box.remove();
+      slot.append(box);
+    };
+    window.calls = { menu: 0, help: 0, insight: 0, settings: [] };
+    window.table = mountTable(document.getElementById('app'), controller, {
+      onFinish: () => { window.finished += 1; },
+      onMenu: () => { window.calls.menu += 1; },
+      onHelp: () => { window.calls.help += 1; },
+      onSettings: (patch) => { window.calls.settings.push(patch); },
+      onInsight: (slot) => { window.calls.insight += 1; note(slot, 'The insight panel would open here.'); },
+      garden: params.get('garden') !== '0',
+      settings: {
+        speed: params.get('speed') ?? 'normal',
+        tempo: Number(params.get('tempo') ?? 1),
+        firstPress: params.get('firstpress') === '1',
+        reducedMotion: params.get('still') === '1',
+      },
+    });
+  </script>
+</body>
+</html>

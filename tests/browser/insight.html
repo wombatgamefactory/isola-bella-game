@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isola Bella: the insight panel</title>
+<link rel="stylesheet" href="../../src/ui/shared/shared.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  #host { position: fixed; inset: 0; }
+  #open { margin: 12px; }
+</style>
+</head>
+<body class="ib-root ib-ground">
+<button type="button" id="open" class="ib-btn">Open insight</button>
+<div id="host"></div>
+<!-- ?players=4&seed=a&rules=std&choices=300 (or choices=all)&mode=live&bot=medium -->
+<script type="module">
+  import { createController } from '../../src/game/controller.js';
+  import { variantsFromCode } from '../../src/engine/index.js';
+  import { mountInsight } from '../../src/ui/insight/index.js';
+  import { loadArt } from '../../src/ui/shared/marks.js';
+
+  const query = new URLSearchParams(location.search);
+  const players = Number(query.get('players') ?? 4);
+  const level = query.get('bot') ?? 'medium';
+  const chooseAction = level === 'random' ? undefined : (await import('../../src/bots/index.js')).chooseAction;
+  const ctl = createController({
+    seed: query.get('seed') ?? 'insight',
+    variants: variantsFromCode((query.get('rules') ?? 'std').replaceAll(' ', '+')),
+    players: Array.from({ length: players }, () => ({ type: 'bot', level })),
+    chooseAction,
+  });
+  const wanted = query.get('choices') === 'all' ? Infinity : Number(query.get('choices') ?? 300);
+  for (let i = 0; i < wanted && ctl.phase !== 'over'; i += 1) await ctl.playBotAsync();
+  await loadArt();
+
+  const host = document.querySelector('#host');
+  let panel = null;
+  const close = () => { panel?.destroy(); panel = null; host.hidden = true; };
+  const open = () => {
+    if (panel) return;
+    host.hidden = false;
+    panel = mountInsight(host, ctl, { mode: query.get('mode') ?? 'live', onClose: close });
+  };
+  document.querySelector('#open').addEventListener('click', open);
+  open();
+  window.demo = { ctl, open, close, ready: true };
+</script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "images": {
+    "admirer-avi-a1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Spanish Ambassador",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-avi-b1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Duchess",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-avi-b2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Viscount",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-avi-n1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Bird Keeper",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-avi-n2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Feather Seller",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-avi-n3": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Portrait Painter",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-a1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Venetian Ambassador",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-b1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Marquis",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-b2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Baroness",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-n1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Ferryman",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-n2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Net Mender",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-har-n3": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Innkeeper",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-a1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The French Ambassador",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-b1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Marchesa",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-b2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Baron",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-n1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Florist",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-n2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Water Carrier",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-ora-n3": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Herbalist",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-a1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Austrian Ambassador",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-b1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Dowager",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-b2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Cavalier",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-n1": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Stonecutter",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-n2": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Carter",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "admirer-scu-n3": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "3:4",
+      "label": "The Sketching Student",
+      "shows": "Admirer portrait (none painted)",
+      "ready": false
+    },
+    "belvedere": {
+      "file": "belvedere.webp",
+      "width": 512,
+      "height": 512,
+      "label": "The Belvedere",
+      "shows": "The top platform seen from above",
+      "ready": true
+    },
+    "boat": {
+      "file": "boat.webp",
+      "width": 480,
+      "height": 150,
+      "label": "Supply boat",
+      "shows": "Empty supply boat seen from above, for goods to sit in",
+      "ready": true
+    },
+    "ducat": {
+      "file": "ducat.webp",
+      "width": 192,
+      "height": 192,
+      "label": "Ducat",
+      "shows": "The ducat coin",
+      "ready": true
+    },
+    "favour": {
+      "file": "favour.webp",
+      "width": 192,
+      "height": 132,
+      "label": "The Count's favour",
+      "shows": "Plumed hat",
+      "ready": true
+    },
+    "feature": {
+      "file": "feature-fountain.webp",
+      "width": 200,
+      "height": 224,
+      "label": "Feature",
+      "shows": "Icon for 'a garden feature' (the fountain)",
+      "ready": true
+    },
+    "feature-arbour": {
+      "file": "feature-arbour.webp",
+      "width": 224,
+      "height": 216,
+      "label": "Arbour",
+      "shows": "Garden feature: arbour",
+      "ready": true
+    },
+    "feature-dovecote": {
+      "file": "feature-dovecote.webp",
+      "width": 168,
+      "height": 224,
+      "label": "Dovecote",
+      "shows": "Garden feature: dovecote",
+      "ready": true
+    },
+    "feature-flower-bed": {
+      "file": "feature-flower-bed.webp",
+      "width": 224,
+      "height": 170,
+      "label": "Flower bed",
+      "shows": "Garden feature: flower bed",
+      "ready": true
+    },
+    "feature-fountain": {
+      "file": "feature-fountain.webp",
+      "width": 200,
+      "height": 224,
+      "label": "Fountain",
+      "shows": "Garden feature: fountain",
+      "ready": true
+    },
+    "feature-pergola": {
+      "file": "feature-pergola.webp",
+      "width": 224,
+      "height": 165,
+      "label": "Pergola",
+      "shows": "Garden feature: pergola",
+      "ready": true
+    },
+    "feature-potting-shed": {
+      "file": "feature-potting-shed.webp",
+      "width": 224,
+      "height": 206,
+      "label": "Potting shed",
+      "shows": "Garden feature: potting shed",
+      "ready": true
+    },
+    "feature-shell-grotto": {
+      "file": "feature-shell-grotto.webp",
+      "width": 224,
+      "height": 186,
+      "label": "Shell grotto",
+      "shows": "Garden feature: shell grotto",
+      "ready": true
+    },
+    "fete-camellia": {
+      "file": "plant-camellia.webp",
+      "width": 192,
+      "height": 147,
+      "label": "Camellia Fête",
+      "shows": "Mark for the Camellia Fête",
+      "ready": true
+    },
+    "fete-lemon": {
+      "file": "plant-lemon.webp",
+      "width": 190,
+      "height": 192,
+      "label": "Lemon Fête",
+      "shows": "Mark for the Lemon Fête",
+      "ready": true
+    },
+    "fete-rhododendron": {
+      "file": "plant-rhododendron.webp",
+      "width": 192,
+      "height": 179,
+      "label": "Rhododendron Fête",
+      "shows": "Mark for the Rhododendron Fête",
+      "ready": true
+    },
+    "fete-rose": {
+      "file": "plant-rose.webp",
+      "width": 192,
+      "height": 155,
+      "label": "Rose Fête",
+      "shows": "Mark for the Rose Fête",
+      "ready": true
+    },
+    "fox": {
+      "file": "fox.webp",
+      "width": 288,
+      "height": 232,
+      "label": "Fox statue",
+      "shows": "Ivory fox statue on its base; one colour only, not player-tinted",
+      "ready": true
+    },
+    "garden-top-box": {
+      "file": "garden-top-box.webp",
+      "width": 160,
+      "height": 160,
+      "label": "Rose bed",
+      "shows": "Rose bed seen from above, garden decoration",
+      "ready": true
+    },
+    "garden-top-bush": {
+      "file": "garden-top-bush.webp",
+      "width": 160,
+      "height": 160,
+      "label": "Clipped bush",
+      "shows": "Clipped bush seen from above, garden decoration",
+      "ready": true
+    },
+    "garden-top-cypress": {
+      "file": "garden-top-cypress.webp",
+      "width": 159,
+      "height": 160,
+      "label": "Cypress",
+      "shows": "Cypress seen from above, garden decoration",
+      "ready": true
+    },
+    "garden-top-lemon": {
+      "file": "garden-top-lemon.webp",
+      "width": 160,
+      "height": 156,
+      "label": "Lemon tree",
+      "shows": "Lemon tree seen from above, garden decoration",
+      "ready": true
+    },
+    "garden-top-roses": {
+      "file": "garden-top-roses.webp",
+      "width": 160,
+      "height": 154,
+      "label": "Roses",
+      "shows": "Roses seen from above, garden decoration",
+      "ready": true
+    },
+    "garden-top-urn": {
+      "file": "garden-top-urn.webp",
+      "width": 160,
+      "height": 160,
+      "label": "Flower urn",
+      "shows": "Flower urn seen from above, garden decoration",
+      "ready": true
+    },
+    "grain": {
+      "file": "grain.webp",
+      "width": 149,
+      "height": 192,
+      "label": "Grain",
+      "shows": "The grain token",
+      "ready": true
+    },
+    "guest": {
+      "file": "guest.webp",
+      "width": 109,
+      "height": 192,
+      "label": "Guest",
+      "shows": "A guest in 1660s dress, no drawn face",
+      "ready": true
+    },
+    "hare": {
+      "file": "hare.webp",
+      "width": 213,
+      "height": 288,
+      "label": "Hare statue",
+      "shows": "Ivory hare statue on its base; one colour only, not player-tinted",
+      "ready": true
+    },
+    "hero": {
+      "file": "hero.webp",
+      "width": 1200,
+      "height": 1200,
+      "label": "Isola Bella",
+      "shows": "The box cover: the whole garden at dusk, with title",
+      "ready": true
+    },
+    "hound": {
+      "file": "hound.webp",
+      "width": 254,
+      "height": 288,
+      "label": "Hound statue",
+      "shows": "Ivory hound statue on its base; one colour only, not player-tinted",
+      "ready": true
+    },
+    "influence": {
+      "file": "influence.webp",
+      "width": 192,
+      "height": 192,
+      "label": "Influence",
+      "shows": "Red wax seal, blank, for a number on top",
+      "ready": true
+    },
+    "key": {
+      "file": "key.webp",
+      "width": 88,
+      "height": 192,
+      "label": "Garden key",
+      "shows": "Iron key, the first player marker",
+      "ready": true
+    },
+    "lake": {
+      "file": "lake.webp",
+      "width": 1600,
+      "height": 1073,
+      "label": "The lake",
+      "shows": "Lake from above with a shore down each side; open water in the middle",
+      "ready": true
+    },
+    "landing": {
+      "file": "landing.webp",
+      "width": 192,
+      "height": 143,
+      "label": "Landing stage",
+      "shows": "Timber landing stage, neutral",
+      "ready": true
+    },
+    "lantern-icon": {
+      "file": "lantern-icon.webp",
+      "width": 121,
+      "height": 192,
+      "label": "Lantern",
+      "shows": "Lit lantern",
+      "ready": true
+    },
+    "marble": {
+      "file": "marble.webp",
+      "width": 192,
+      "height": 191,
+      "label": "Marble",
+      "shows": "The marble token",
+      "ready": true
+    },
+    "paving": {
+      "file": "paving.webp",
+      "width": 512,
+      "height": 512,
+      "label": "Paving",
+      "shows": "Seamless square paving slabs for terrace floors",
+      "ready": true
+    },
+    "peacock": {
+      "file": "peacock.webp",
+      "width": 120,
+      "height": 192,
+      "label": "Peacock",
+      "shows": "White peacock",
+      "ready": true
+    },
+    "pennant": {
+      "file": "pennant.webp",
+      "width": 167,
+      "height": 192,
+      "label": "Pennant",
+      "shows": "Blank flag, neutral ivory",
+      "ready": true
+    },
+    "plant": {
+      "file": "plant.webp",
+      "width": 141,
+      "height": 192,
+      "label": "Rare plant",
+      "shows": "Potted magnolia sprig, the icon for 'a rare plant'",
+      "ready": true
+    },
+    "plant-box": {
+      "file": "plant-box.webp",
+      "width": 101,
+      "height": 192,
+      "label": "Box",
+      "shows": "Rare plant: clipped green cone",
+      "ready": true
+    },
+    "plant-camellia": {
+      "file": "plant-camellia.webp",
+      "width": 192,
+      "height": 147,
+      "label": "Camellia",
+      "shows": "Rare plant: flat pink rosette (drawn as a flower head)",
+      "ready": true
+    },
+    "plant-camphor": {
+      "file": "plant-camphor.webp",
+      "width": 190,
+      "height": 192,
+      "label": "Camphor",
+      "shows": "Rare plant: big round tree",
+      "ready": true
+    },
+    "plant-lemon": {
+      "file": "plant-lemon.webp",
+      "width": 190,
+      "height": 192,
+      "label": "Lemon",
+      "shows": "Rare plant: yellow fruit in a pot (drawn as the fruit alone)",
+      "ready": true
+    },
+    "plant-magnolia": {
+      "file": "plant-magnolia.webp",
+      "width": 184,
+      "height": 192,
+      "label": "Magnolia",
+      "shows": "Rare plant: large white flower",
+      "ready": true
+    },
+    "plant-palm": {
+      "file": "plant-palm.webp",
+      "width": 190,
+      "height": 192,
+      "label": "Palm",
+      "shows": "Rare plant: fan of leaves",
+      "ready": true
+    },
+    "plant-rhododendron": {
+      "file": "plant-rhododendron.webp",
+      "width": 192,
+      "height": 179,
+      "label": "Rhododendron",
+      "shows": "Rare plant: purple cluster (drawn as a flower head)",
+      "ready": true
+    },
+    "plant-rose": {
+      "file": "plant-rose.webp",
+      "width": 192,
+      "height": 155,
+      "label": "Rose",
+      "shows": "Rare plant: red flower on a stem (drawn as a flower head)",
+      "ready": true
+    },
+    "plinth": {
+      "file": "plinth.webp",
+      "width": 179,
+      "height": 192,
+      "label": "Plinth",
+      "shows": "Bare stone plinth with a mason's tools, neutral ivory",
+      "ready": true
+    },
+    "scene-aviary": {
+      "file": "scene-aviary.webp",
+      "width": 960,
+      "height": 644,
+      "label": "The Aviary",
+      "shows": "Morning scene of The Aviary",
+      "ready": true
+    },
+    "scene-harbour": {
+      "file": "scene-harbour.webp",
+      "width": 960,
+      "height": 644,
+      "label": "The Harbour",
+      "shows": "Morning scene of The Harbour",
+      "ready": true
+    },
+    "scene-orangery": {
+      "file": "scene-orangery.webp",
+      "width": 960,
+      "height": 644,
+      "label": "The Orangery",
+      "shows": "Morning scene of The Orangery",
+      "ready": true
+    },
+    "scene-yard": {
+      "file": "scene-yard.webp",
+      "width": 960,
+      "height": 644,
+      "label": "The Sculptors' Yard",
+      "shows": "Morning scene of The Sculptors' Yard",
+      "ready": true
+    },
+    "share": {
+      "file": "share.jpg",
+      "width": 1200,
+      "height": 630,
+      "label": "Isola Bella",
+      "shows": "Link preview picture: title and garden",
+      "ready": true
+    },
+    "side-aviary": {
+      "file": "side-aviary.webp",
+      "width": 94,
+      "height": 192,
+      "label": "The Aviary",
+      "shows": "Single peacock feather",
+      "ready": true
+    },
+    "side-harbour": {
+      "file": "side-harbour.webp",
+      "width": 192,
+      "height": 82,
+      "label": "The Harbour",
+      "shows": "Rowing boat hull",
+      "ready": true
+    },
+    "side-orangery": {
+      "file": "side-orangery.webp",
+      "width": 135,
+      "height": 192,
+      "label": "The Orangery",
+      "shows": "Arched glasshouse window",
+      "ready": true
+    },
+    "side-yard": {
+      "file": "side-yard.webp",
+      "width": 142,
+      "height": 192,
+      "label": "The Sculptors' Yard",
+      "shows": "Mallet and chisel",
+      "ready": true
+    },
+    "soil": {
+      "file": "soil.webp",
+      "width": 171,
+      "height": 192,
+      "label": "Soil",
+      "shows": "The soil token",
+      "ready": true
+    },
+    "stag": {
+      "file": "stag.webp",
+      "width": 237,
+      "height": 288,
+      "label": "Stag statue",
+      "shows": "Ivory stag statue on its base; one colour only, not player-tinted",
+      "ready": true
+    },
+    "statue": {
+      "file": "statue.webp",
+      "width": 118,
+      "height": 192,
+      "label": "Statue",
+      "shows": "Icon for 'a statue' (drawn as a stag), not a player's piece",
+      "ready": true
+    },
+    "sundial": {
+      "file": "sundial.webp",
+      "width": 178,
+      "height": 192,
+      "label": "Sundial",
+      "shows": "Stone sundial",
+      "ready": true
+    },
+    "timber": {
+      "file": "timber.webp",
+      "width": 192,
+      "height": 154,
+      "label": "Timber",
+      "shows": "The timber token",
+      "ready": true
+    },
+    "tool-boat-hook": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Boat hook",
+      "shows": "Garden tool: boat hook (no picture yet)",
+      "ready": false
+    },
+    "tool-crane": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Crane",
+      "shows": "Garden tool: crane (no picture yet)",
+      "ready": false
+    },
+    "tool-hourglass": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Hourglass",
+      "shows": "Garden tool: hourglass (no picture yet)",
+      "ready": false
+    },
+    "tool-invitation": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Invitation",
+      "shows": "Garden tool: invitation (no picture yet)",
+      "ready": false
+    },
+    "tool-lantern": {
+      "file": "lantern-icon.webp",
+      "width": 121,
+      "height": 192,
+      "label": "Lantern",
+      "shows": "Garden tool: lantern",
+      "ready": true
+    },
+    "tool-ledger": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Ledger",
+      "shows": "Garden tool: ledger (no picture yet)",
+      "ready": false
+    },
+    "tool-seed-box": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Seed box",
+      "shows": "Garden tool: seed box (no picture yet)",
+      "ready": false
+    },
+    "tool-shears": {
+      "file": "tool-shears.webp",
+      "width": 169,
+      "height": 192,
+      "label": "Shears",
+      "shows": "Garden tool: shears",
+      "ready": true
+    },
+    "tool-watering-can": {
+      "file": "tool-watering-can.webp",
+      "width": 192,
+      "height": 159,
+      "label": "Watering can",
+      "shows": "Garden tool: watering can",
+      "ready": true
+    },
+    "tool-wheelbarrow": {
+      "file": null,
+      "width": null,
+      "height": null,
+      "aspect": "1:1",
+      "label": "Wheelbarrow",
+      "shows": "Garden tool: wheelbarrow (no picture yet)",
+      "ready": false
+    },
+    "town-arona": {
+      "file": "town-arona.webp",
+      "width": 448,
+      "height": 294,
+      "label": "Arona",
+      "shows": "Arona, on the lake shore",
+      "ready": true
+    },
+    "town-locarno": {
+      "file": "town-locarno.webp",
+      "width": 448,
+      "height": 376,
+      "label": "Locarno",
+      "shows": "Locarno, on the lake shore",
+      "ready": true
+    },
+    "town-pallanza": {
+      "file": "town-pallanza.webp",
+      "width": 448,
+      "height": 281,
+      "label": "Pallanza",
+      "shows": "Pallanza, on the lake shore",
+      "ready": true
+    },
+    "town-stresa": {
+      "file": "town-stresa.webp",
+      "width": 448,
+      "height": 291,
+      "label": "Stresa",
+      "shows": "Stresa, on the lake shore",
+      "ready": true
+    },
+    "wall": {
+      "file": "wall.webp",
+      "width": 512,
+      "height": 256,
+      "label": "Terrace wall",
+      "shows": "Seamless stonework for terrace walls (tiles both ways)",
+      "ready": true
+    }
+  },
+  "fonts": [
+    {
+      "family": "Atkinson Hyperlegible",
+      "weight": "400",
+      "style": "normal",
+      "file": "fonts/atkinson-hyperlegible-regular.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "weight": "700",
+      "style": "normal",
+      "file": "fonts/atkinson-hyperlegible-bold.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "weight": "400",
+      "style": "italic",
+      "file": "fonts/atkinson-hyperlegible-italic.woff2"
+    },
+    {
+      "family": "Cinzel",
+      "weight": "400 900",
+      "style": "normal",
+      "file": "fonts/cinzel.woff2"
+    }
+  ]
+}
